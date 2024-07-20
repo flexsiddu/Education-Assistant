@@ -61,4 +61,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Contact
 
-For any questions or inquiries, please contact [yourname](mailto:youremail@example.com).
+For any questions or inquiries, please contact [Siddarth Anil](mailto:siddarthanil@gmail.com).
