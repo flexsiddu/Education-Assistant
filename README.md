@@ -1,6 +1,6 @@
 # Education-Assistant
 
-Education-Assistant is a GPT-4 powered chatbot designed to assist with queries related to educational opportunities, universities, scholarships, and more.
+Education-Assistant is a GPT-4o powered chatbot designed to assist with queries related to educational opportunities, universities, scholarships, and more.
 
 ## Features
 
