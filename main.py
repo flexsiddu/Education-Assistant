@@ -13,4 +13,4 @@ input_tokens, output_tokens, total_input_tokens, total_output_tokens, total_toke
 if st.button("Send"):
     st.write(response["output"])
     st.write(f"Input tokens: {input_tokens}\nOutput tokens: {output_tokens}")
-    st.write(f"Total Input Tokens Used Till Now: {total_input_tokens}\nTotal Output Tokens Used Till Now: {total_output_tokens}\n")
+    #st.write(f"Total Input Tokens Used Till Now: {total_input_tokens}\nTotal Output Tokens Used Till Now: {total_output_tokens}\n")
