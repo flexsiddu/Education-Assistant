@@ -38,8 +38,8 @@ Ensure you have Python (3.10.11 or newer) installed on your machine.
 
 3. Set your OpenAI API Key and Tavily API Key as Environment Variables in a `.env` file:
     ```sh
-    echo "OPENAI_API_KEY=your_openai_api_key" > .env
-    echo "TAVILY_API_KEY=your_tavily_api_key" >> .env
+    OPENAI_API_KEY=your_openai_api_key
+    TAVILY_API_KEY=your_tavily_api_key
     ```
 
 4. Run the application:
