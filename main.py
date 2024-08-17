@@ -1,16 +1,27 @@
 import streamlit as st
+import os
+from dotenv import load_dotenv
 from agent import get_agent_response, agent_executor
 from prompt import initialize_prompt
-from token_counter import count_total_tokens
+
+load_dotenv()
+
+os.environ["LANGCHAIN_TRACING_V2"] = "true"
+os.environ["LANGCHAIN_API_KEY"] = os.getenv("LANGCHAIN_API_KEY")
 
 st.title("Education Assistant")
 
-question = st.text_input("Ask me anything:")
-response = get_agent_response(agent_executor, question)
-system_prompt, prompt = initialize_prompt()
-input_tokens, output_tokens, total_input_tokens, total_output_tokens, total_tokens = count_total_tokens(question, system_prompt, response)
+with st.form(key='user_query_form'):
+    question = st.text_input("Ask me anything:")
+    submit_button = st.form_submit_button(label='Send')
 
-if st.button("Send"):
-    st.write(response["output"])
-    st.write(f"Input tokens: {input_tokens}\nOutput tokens: {output_tokens}")
-    #st.write(f"Total Input Tokens Used Till Now: {total_input_tokens}\nTotal Output Tokens Used Till Now: {total_output_tokens}\n")
+if submit_button:
+    with st.spinner("Processing..."):
+        response = get_agent_response(agent_executor, question)
+        system_prompt, prompt = initialize_prompt()
+
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        st.subheader("Response")
+        st.write(response["output"])
