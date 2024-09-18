@@ -44,7 +44,7 @@ Ensure you have Python (3.10.11 or newer) installed on your machine.
 
 4. Run the application:
     ```sh
-    python main.py
+    streamlit run main.py
     ```
 
 ### Usage
