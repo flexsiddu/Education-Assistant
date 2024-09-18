@@ -18,6 +18,7 @@ def initialize_model():
     # llm = ChatGroq(temperature=0, model_name="llama3-groq-70b-8192-tool-use-preview")
     #llm = ChatGroq(temperature=0, model_name="llama3-8b-8192")
     memory = ConversationBufferWindowMemory(memory_key="chat_history",return_messages=True,k=3, output_key="output")
-    search = TavilySearchResults(search_depth="basic", max_results=3, include_domains=["https://www.booking.com/", "https://www.expedia.com/"])
+    # search = TavilySearchResults(search_depth="advanced", max_results=5, include_domains=["https://www.booking.com/", "https://www.expedia.com/"])
+    search = TavilySearchResults(search_depth="advanced", max_results=5)
     tools = [search]
     return llm, memory, tools
