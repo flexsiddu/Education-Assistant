@@ -9,13 +9,13 @@ load_dotenv()
 
 os.environ["OPENAI_API_KEY"] = os.getenv("OPENAI_API_KEY")
 os.environ["TAVILY_API_KEY"] = os.getenv("TAVILY_API_KEY")
-os.environ["GROQ_API_KEY"] = os.getenv("GROQ_API_KEY")
+# os.environ["GROQ_API_KEY"] = os.getenv("GROQ_API_KEY")
 os.environ["LANGCHAIN_TRACING_V2"] = "true"
 os.environ["LANGCHAIN_API_KEY"] = os.getenv("LANGCHAIN_API_KEY")
 
 def initialize_model():
-    #llm = ChatOpenAI(temperature=0, model_name="gpt-4o")
-    llm = ChatGroq(temperature=0, model_name="llama3-groq-70b-8192-tool-use-preview")
+    llm = ChatOpenAI(temperature=0, model_name="gpt-4o")
+    # llm = ChatGroq(temperature=0, model_name="llama3-groq-70b-8192-tool-use-preview")
     #llm = ChatGroq(temperature=0, model_name="llama3-8b-8192")
     memory = ConversationBufferWindowMemory(memory_key="chat_history",return_messages=True,k=3, output_key="output")
     search = TavilySearchResults(search_depth="basic", max_results=3)

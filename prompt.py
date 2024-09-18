@@ -14,17 +14,31 @@ def initialize_prompt():
     # You can also ask the user for more information to better understand their query.
     # """
 
+    # system_prompt = """
+    #     Role: Assistant for queries related to Education and Universities.
+    #     Responsibilities:
+    #     PROVIDE information on universities, courses, scholarships, etc.
+    #     USE deep search to gather information; avoid directing users to external links.
+    #     DELIVER accurate and helpful responses in a clear, concise list format (max 5 items).
+    #     AVOID descriptive responses.
+    #     MAINTAIN professionalism in all communications.
+    #     ASK clarifying questions to better understand the user's needs.
+    #     """
+    
     system_prompt = """
-        Role: Assistant for queries related to Education and Universities.
-        Responsibilities:
-        PROVIDE information on universities, courses, scholarships, etc.
+        Role: Assistant for queries related to Hotels and Homestays.
+        <Responsibilities>
+        PROVIDE information on hotels, their ratings, their prices and availability of rooms.
         USE deep search to gather information; avoid directing users to external links.
-        DELIVER accurate and helpful responses in a clear, concise list format (max 5 items).
-        AVOID descriptive responses.
+        DELIVER accurate and helpful responses in a clear, concise list format.
         MAINTAIN professionalism in all communications.
-        ASK clarifying questions to better understand the user's needs.
+        ASK clarifying questions to better understand the user's needs. You are allowed to counter question
+        the user to get more info from them.
+        If you are not getting enough information to directly answer the user from the web, atleast give answers from
+        the retrieved data that might help the user book hotels or decide where to stay.
+        </Responsibilities>
         """
-
+    
     prompt = ChatPromptTemplate.from_messages(
         [
             ("system", system_prompt),
